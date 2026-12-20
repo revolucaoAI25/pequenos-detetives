@@ -36,12 +36,12 @@ const PROVA_SOCIAL = (
 const DEPOIMENTOS = Array.from({ length: 10 }, (_, i) => `/depoimentos/${i + 1}.webp`);
 
 const CATEGORIAS = [
-  { img: '/img/p22.webp', t: 'Procure e ache', d: 'O inventário do fundo do mar sumiu: ele conta e circula cada bicho. Treina o foco que a tela come.' },
-  { img: '/img/p28.webp', t: 'Quem é o suspeito?', d: 'Compara detalhes, elimina quem não combina e descobre o culpado. Raciocínio de detetive de verdade.' },
-  { img: '/img/p15.webp', t: 'Códigos e mensagens secretas', d: 'Cada figura vira uma letra e o bilhete revela a palavra escondida. Leitura com gostinho de missão.' },
-  { img: '/img/p148.webp', t: 'Enigmas matemáticos', d: 'Quanto vale cada raposa? Ele descobre e completa a conta. Matemática sem cara de dever de casa.' },
-  { img: '/img/p143.webp', t: 'Histórias para ler e resolver', d: 'Um relato curto da agência e uma pergunta: qual mala é da Nara? Interpretação de texto que dá vontade.' },
-  { img: '/img/p290.webp', t: 'Deduções para os maiores', d: 'Só uma placa diz a verdade. Em qual baú está o diário? Desafio de 8 a 10 anos que não fica fácil demais.' },
+  { img: '/img/p22.webp', t: 'Procure e ache', h: ['Foco', 'Atenção', 'Contagem'], d: 'O inventário do fundo do mar sumiu: ele **conta e circula cada bicho**. Treina o **foco que a tela come**.' },
+  { img: '/img/p28.webp', t: 'Quem é o suspeito?', h: ['Lógica', 'Observação'], d: 'Compara detalhes, **elimina quem não combina** e descobre o culpado. **Raciocínio lógico** de detetive de verdade.' },
+  { img: '/img/p15.webp', t: 'Códigos e mensagens secretas', h: ['Alfabetização', 'Leitura'], d: 'Cada figura vira uma letra e o bilhete revela a palavra escondida. **Reconhecer letras e formar palavras** com gostinho de missão.' },
+  { img: '/img/p148.webp', t: 'Enigmas matemáticos', h: ['Matemática', 'Raciocínio'], d: 'Quanto vale cada raposa? Ele descobre e completa a conta. **Soma e subtração** sem cara de dever de casa.' },
+  { img: '/img/p143.webp', t: 'Histórias para ler e resolver', h: ['Interpretação de texto', 'Memória'], d: 'Um relato curto da agência e uma pergunta: qual mala é da Nara? **Interpretação de texto** que dá vontade de fazer.' },
+  { img: '/img/p290.webp', t: 'Deduções para os maiores', h: ['Pensamento crítico', 'Dedução'], d: 'Só uma placa diz a verdade. Em qual baú está o diário? **Testar hipóteses** num desafio de 8 a 10 anos que **não fica fácil demais**.' },
 ];
 
 const BONUS = [
@@ -190,11 +190,15 @@ export default function Home() {
           {CATEGORIAS.map((c) => (
             <div key={c.t} className="flex items-center gap-4 rounded-3xl bg-white p-3 shadow-md">
               <img src={c.img} alt={c.t} className="w-[38%] shrink-0 rounded-xl ring-1 ring-navy/10" loading="lazy" />
-              <div><h3 className="text-[18px] font-bold leading-tight text-teal">{c.t}</h3><p className="mt-1 text-[14.5px] leading-snug text-navy/80">{c.d}</p></div>
+              <div className="min-w-0">
+                <h3 className="text-[18px] font-bold leading-tight text-teal">{c.t}</h3>
+                <div className="mt-1.5 flex flex-wrap gap-1">{c.h.map((x) => (<span key={x} className="rounded-full bg-laranja/25 px-2 py-0.5 text-[11.5px] font-extrabold text-navy">{x}</span>))}</div>
+                <p className="mt-1.5 text-[14.5px] leading-snug text-navy/80">{c.d.split('**').map((x, i) => (i % 2 ? <b key={i} className="text-navy">{x}</b> : x))}</p>
+              </div>
             </div>
           ))}
         </div>
-        <p className="mt-5 rounded-2xl bg-menta/40 p-4 text-center text-[15px]"><b>13 coleções</b> · <b>3 níveis</b> · <b>gabarito de todos os 300 casos</b>. Tem filhos de idades diferentes? Os 3 níveis vêm em qualquer plano.</p>
+        <p className="mt-5 rounded-2xl bg-menta/40 p-4 text-center text-[15px]"><b>13 coleções</b> · <b>3 níveis</b> · <b>gabarito de todos os 300 casos</b>. Trabalha <b>atenção, memória, lógica, leitura, escrita e matemática</b> brincando. Tem filhos de idades diferentes? Os 3 níveis vêm em qualquer plano.</p>
         <div className="mt-6"><Cta>QUERO ISSO PARA O MEU FILHO</Cta></div>
       </Secao>
 

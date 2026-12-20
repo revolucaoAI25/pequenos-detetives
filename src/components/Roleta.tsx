@@ -16,6 +16,7 @@ export default function Roleta() {
   useEffect(() => {
     let salvo: string | null = null;
     try { salvo = localStorage.getItem(KEY); } catch {}
+    if (salvo === 'recusou') return;
     if (salvo) { setFim(Number(salvo)); return; }
     const t = setTimeout(() => setEstado('aberta'), 900);
     return () => clearTimeout(t);
@@ -35,7 +36,7 @@ export default function Roleta() {
     setFim(f); setEstado('fechada');
     document.getElementById('oferta')?.scrollIntoView({ behavior: 'smooth' });
   };
-  const fechar = () => { setEstado('fechada'); };
+  const fechar = () => { try { localStorage.setItem(KEY, 'recusou'); } catch {} setEstado('fechada'); };
 
   const resta = Math.max(0, fim - agora);
   const mm = String(Math.floor(resta / 60000)).padStart(2, '0');

@@ -2,6 +2,7 @@ import Carrossel from '@/components/Carrossel';
 import Faq from '@/components/Faq';
 import Lupa from '@/components/Lupa';
 import Roleta from '@/components/Roleta';
+import Saida from '@/components/Saida';
 import { checkout, marca, precos, prova } from '@/config/oferta';
 
 const Estrelas = ({ n = 5 }: { n?: number }) => <span className="text-laranja tracking-tight">{'★'.repeat(n)}</span>;
@@ -35,12 +36,12 @@ const PROVA_SOCIAL = (
 const DEPOIMENTOS = Array.from({ length: 10 }, (_, i) => `/depoimentos/${i + 1}.webp`);
 
 const CATEGORIAS = [
-  { img: '/img/caso7.webp', t: '300 mistérios separados por idade', d: 'Aprendiz (4 e 5 anos), Júnior (6 e 7) e Especial (8 a 10). Você abre o nível do seu filho e entrega o primeiro caso.' },
-  { img: '/img/caso8.webp', t: 'Imagens secretas e pinturas', d: 'Ele pinta as casas certas e um desenho aparece. O desenho é a pista que resolve o caso.' },
-  { img: '/img/caso9.webp', t: 'Códigos, senhas e cofres', d: 'Cada símbolo vale um número. Ele decifra a senha e abre o portão. Matemática sem cara de dever.' },
-  { img: '/img/caso10.webp', t: 'Procure e ache · atenção', d: 'Contar, comparar e achar o detalhe que sumiu. Treina o foco que a tela come.' },
-  { img: '/img/caso11.webp', t: 'Labirintos e caminhos', d: 'Planejar a rota antes de riscar. Ele tenta de novo até acertar sozinho.' },
-  { img: '/img/caso250.webp', t: 'Enigmas e deduções em etapas', d: 'Para os maiores: sequências, contas escondidas e bilhetes falsos. Desafio de verdade, sem ficar fácil demais.' },
+  { img: '/img/p22.webp', t: 'Procure e ache', d: 'O inventário do fundo do mar sumiu: ele conta e circula cada bicho. Treina o foco que a tela come.' },
+  { img: '/img/p28.webp', t: 'Quem é o suspeito?', d: 'Compara detalhes, elimina quem não combina e descobre o culpado. Raciocínio de detetive de verdade.' },
+  { img: '/img/p15.webp', t: 'Códigos e mensagens secretas', d: 'Cada figura vira uma letra e o bilhete revela a palavra escondida. Leitura com gostinho de missão.' },
+  { img: '/img/p148.webp', t: 'Enigmas matemáticos', d: 'Quanto vale cada raposa? Ele descobre e completa a conta. Matemática sem cara de dever de casa.' },
+  { img: '/img/p143.webp', t: 'Histórias para ler e resolver', d: 'Um relato curto da agência e uma pergunta: qual mala é da Nara? Interpretação de texto que dá vontade.' },
+  { img: '/img/p290.webp', t: 'Deduções para os maiores', d: 'Só uma placa diz a verdade. Em qual baú está o diário? Desafio de 8 a 10 anos que não fica fácil demais.' },
 ];
 
 const BONUS = [
@@ -76,7 +77,7 @@ function Precos() {
             <li key={i} className="flex gap-2"><span className={k > 3 ? 'text-laranja' : 'text-verde'}>{k > 3 ? '🎁' : '✔'}</span><span className={k > 3 ? 'font-bold' : ''}>{i}</span></li>
           ))}
         </ul>
-        <p className="mt-5 text-center text-[15px] text-navy/60">De <s>R$ {precos.deCompleto}</s> por apenas <b className="rounded bg-verde/15 px-1.5 text-verde">🎉 desconto aplicado</b></p>
+        <p className="mt-5 text-center text-[15px] text-navy/60">De <s>R$ {precos.deCompleto}</s> por apenas</p>
         <p className="text-center font-titulo text-[52px] font-bold leading-none text-verde">R${precos.completo}</p>
         <p className="mt-1 text-center text-[14px] font-bold text-teal">Download vitalício, sem prazo para acabar</p>
         <div className="mt-4"><Cta href={checkout.completo}>Quero tirar meu filho da tela com o kit completo por R$ {precos.completo}</Cta></div>
@@ -107,6 +108,7 @@ export default function Home() {
     <main className="overflow-x-hidden">
       {/* Faixa */}
       <Roleta />
+      <Saida />
 
       {/* 1. Hero */}
       <Secao className="pt-6 pb-10">
@@ -118,10 +120,7 @@ export default function Home() {
         <div className="mt-4 flex flex-wrap justify-center gap-2">
           <Selo>⏱ Pronto em minutos</Selo><Selo>👧 De 4 a 10 anos</Selo><Selo>📩 Chega no e-mail</Selo>
         </div>
-        <div className="relative mx-auto mt-6 w-full max-w-[420px]">
-          <img src="/img/capa.webp" alt="Pequenos Detetives: 300 mistérios e desafios educativos" className="w-[72%] rounded-2xl shadow-2xl ring-1 ring-black/5" fetchPriority="high" />
-          <img src="/img/caso7.webp" alt="Caso 001: Quem ligou a sirene?" className="absolute -right-1 top-10 w-[52%] rotate-3 rounded-xl shadow-2xl ring-1 ring-black/5" />
-        </div>
+        <img src="/img/hero.webp" alt="Capa do Pequenos Detetives com páginas de dentro: suspeitos, labirinto, contas e enigmas" width={990} height={796} className="mx-auto mt-6 h-auto w-full max-w-[460px]" fetchPriority="high" />
         {PROVA_SOCIAL}
         <div className="mt-5"><Cta /></div>
       </Secao>
@@ -159,7 +158,7 @@ export default function Home() {
         <h2 className="text-center text-[26px] font-bold leading-tight">Este é o modelo que vai tirar seu filho da tela todos os dias</h2>
         <p className="mt-3 text-center text-[16px] text-navy/80">Antes de dizer “acabou o celular”, você entrega uma folha e pergunta. As pistas estão ali. Você não inventa a história e não precisa dar a resposta.</p>
         <div className="mt-6 grid grid-cols-2 gap-3">
-          {[['/img/caso7.webp', '2 antenas, 1 estrela e 3 botões… foi o Tico!'], ['/img/caso8.webp', 'Pintou as estrelas e apareceu a chave.'], ['/img/caso9.webp', 'Cada símbolo vale um número: a senha abre o portão.'], ['/img/caso11.webp', 'Achou a saída sem atravessar parede.']].map(([s, t]) => (
+          {[['/img/caso7.webp', '2 antenas, 1 estrela e 3 botões… foi o Tico!'], ['/img/p118.webp', 'Fez as contas e achou o bilhete falso.'], ['/img/p183.webp', 'Achou a saída sem atravessar parede.'], ['/img/p216.webp', 'Contou cada bicho do fundo do mar.']].map(([s, t]) => (
             <figure key={s} className="rounded-2xl bg-white p-2 shadow-md">
               <img src={s} alt={t} className="w-full rounded-xl" loading="lazy" />
               <figcaption className="px-1 pt-2 text-[13px] font-bold leading-snug text-teal">✔ {t}</figcaption>
@@ -203,14 +202,14 @@ export default function Home() {
       <Secao className="bg-white">
         <p className="mx-auto w-fit rounded-full bg-laranja px-5 py-2 font-titulo text-[22px] font-bold text-navy">E TEM OS BÔNUS 🎁</p>
         <p className="mt-2 text-center text-[16px] font-semibold text-navy/70">Eles vêm no kit completo: +160 atividades</p>
-        <div className="mt-6 space-y-5">
+        <div className="mt-6 space-y-3">
           {BONUS.map((b) => (
-            <div key={b.n} className="overflow-hidden rounded-3xl bg-creme shadow-md ring-1 ring-navy/5">
-              <img src={b.img} alt={b.t} className="mx-auto aspect-[3/2.2] w-full object-cover object-top" loading="lazy" />
-              <div className="p-4">
-                <p className="font-titulo text-[13px] font-bold text-teal">BÔNUS {b.n}</p>
-                <h3 className="text-[20px] font-bold leading-tight">{b.t}</h3>
-                <p className="mt-1 text-[15px] text-navy/80">{b.d}</p>
+            <div key={b.n} className="flex items-center gap-4 rounded-3xl bg-creme p-3 shadow-sm ring-1 ring-navy/5">
+              <img src={b.img} alt={b.t} width={700} height={990} className="h-auto w-[34%] max-w-[150px] shrink-0 rounded-xl shadow-md" loading="lazy" />
+              <div className="min-w-0">
+                <p className="font-titulo text-[12px] font-bold tracking-wide text-teal">BÔNUS {b.n}</p>
+                <h3 className="text-[18px] font-bold leading-tight">{b.t}</h3>
+                <p className="mt-1 text-[14.5px] leading-snug text-navy/80">{b.d}</p>
               </div>
             </div>
           ))}

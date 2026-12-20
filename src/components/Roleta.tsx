@@ -34,7 +34,7 @@ export default function Roleta() {
     const f = Date.now() + 10 * 60 * 1000;
     try { localStorage.setItem(KEY, String(f)); } catch {}
     setFim(f); setEstado('fechada');
-    document.getElementById('oferta')?.scrollIntoView({ behavior: 'smooth' });
+    window.scrollTo({ top: 0 });
   };
   const fechar = () => { try { localStorage.setItem(KEY, 'recusou'); } catch {} setEstado('fechada'); };
 
@@ -45,9 +45,9 @@ export default function Roleta() {
   return (
     <>
       {fim > 0 && (
-        <a href="#oferta" className="sticky top-0 z-40 block bg-verde px-3 py-2 text-center text-[13.5px] font-bold text-white shadow">
+        <div className="sticky top-0 z-40 block bg-verde px-3 py-2 text-center text-[13.5px] font-bold text-white shadow">
           🎉 Desconto de 85% liberado · {resta > 0 ? <>expira em <span className="tabular-nums">{mm}:{ss}</span></> : 'últimas unidades com desconto'}
-        </a>
+        </div>
       )}
       {estado !== 'fechada' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/80 px-4 backdrop-blur-sm">

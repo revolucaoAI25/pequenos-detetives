@@ -32,7 +32,7 @@ const PROVA_SOCIAL = (
   </p>
 );
 
-const DEPOIMENTOS = Array.from({ length: 8 }, (_, i) => `/depoimentos/${i + 1}.webp`);
+const DEPOIMENTOS = Array.from({ length: 10 }, (_, i) => `/depoimentos/${i + 1}.webp`);
 
 const CATEGORIAS = [
   { img: '/img/caso7.webp', t: '300 mistérios separados por idade', d: 'Aprendiz (4 e 5 anos), Júnior (6 e 7) e Especial (8 a 10). Você abre o nível do seu filho e entrega o primeiro caso.' },

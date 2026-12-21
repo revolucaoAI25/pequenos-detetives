@@ -168,6 +168,17 @@ export default function Home() {
         <p className="mt-5 text-center text-[16px] font-semibold">Ele tenta, elimina, descobre e quer o próximo. 🔎</p>
       </Secao>
 
+      {/* 5b. Em casa */}
+      <Secao className="bg-creme pt-0">
+        <h2 className="text-center text-[24px] font-bold leading-tight">Lupa na mão, chapéu na cabeça e nenhuma tela por perto</h2>
+        <div className="mt-5 grid grid-cols-2 gap-3">
+          <img src="/img/casa1.webp" alt="Criança olhando pela lupa de detetive" width={600} height={1067} className="row-span-2 h-full w-full rounded-2xl object-cover shadow-md" loading="lazy" decoding="async" />
+          <img src="/img/casa2.webp" alt="Criança fantasiada de detetive resolvendo um caso na mesa" width={600} height={750} className="w-full rounded-2xl object-cover shadow-md" loading="lazy" decoding="async" />
+          <img src="/img/casa3.webp" alt="Mãe e filho com lupas resolvendo um mistério juntos" width={600} height={750} className="w-full rounded-2xl object-cover shadow-md" loading="lazy" decoding="async" />
+        </div>
+        <p className="mt-4 text-center text-[16px] font-semibold">Vira a brincadeira favorita da casa, e ele ainda treina atenção, leitura e raciocínio.</p>
+      </Secao>
+
       {/* 6. 4 passos */}
       <Secao className="bg-teal text-white">
         <p className="mx-auto w-fit rounded-full bg-laranja px-4 py-1.5 text-center font-titulo text-[14px] font-bold text-navy">Do pagamento ao primeiro caso em 10 minutos</p>

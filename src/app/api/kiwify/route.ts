@@ -42,7 +42,8 @@ export async function POST(req: Request) {
   const email = str(cliente, 'email').trim().toLowerCase();
   const nome = str(cliente, 'full_name', 'first_name', 'name');
   const nomeProduto = str(produto, 'product_name', 'name') || str(o, 'product_name');
-  const valor = centavos(str(comissoes, 'product_base_price', 'charge_amount'));
+  // Valor cobrado deste produto (R$ 7 = básico; R$ 19,90 = completo). Mesma oferta, preços diferentes.
+  const valor = centavos(str(comissoes, 'charge_amount', 'product_base_price'));
   const bump = bumpDoProduto(nomeProduto);
 
   const pago = status === 'paid' || status === 'approved' || evento === 'order_approved';
